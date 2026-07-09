@@ -18,8 +18,6 @@ import { TaskListComponent } from './task-list/task-list';
 import { AddTaskComponent } from './add-task/add-task';
 import { EditTaskComponent } from './edit-task/edit-task';
 
-import { ReportsComponent } from './reports/reports';
-
 export const routes: Routes = [
 
   // Login
@@ -103,15 +101,6 @@ export const routes: Routes = [
         path: 'edit-task/:id',
         component: EditTaskComponent
       },
-
-      // ======================
-      // REPORTS
-      // ======================
-
-      {
-        path: 'reports',
-        component: ReportsComponent
-      }
 
     ]
   },

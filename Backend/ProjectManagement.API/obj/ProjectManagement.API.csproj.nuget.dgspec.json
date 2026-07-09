@@ -1,36 +1,29 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\AFREEEN\\source\\repos\\ProjectManagement.API\\ProjectManagement.API\\ProjectManagement.API.csproj": {}
+    "C:\\Users\\abhinav km\\New folder\\SCASYS-Project-Management-System\\Backend\\ProjectManagement.API\\ProjectManagement.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\AFREEEN\\source\\repos\\ProjectManagement.API\\ProjectManagement.API\\ProjectManagement.API.csproj": {
+    "C:\\Users\\abhinav km\\New folder\\SCASYS-Project-Management-System\\Backend\\ProjectManagement.API\\ProjectManagement.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\AFREEEN\\source\\repos\\ProjectManagement.API\\ProjectManagement.API\\ProjectManagement.API.csproj",
+        "projectUniqueName": "C:\\Users\\abhinav km\\New folder\\SCASYS-Project-Management-System\\Backend\\ProjectManagement.API\\ProjectManagement.API.csproj",
         "projectName": "ProjectManagement.API",
-        "projectPath": "C:\\Users\\AFREEEN\\source\\repos\\ProjectManagement.API\\ProjectManagement.API\\ProjectManagement.API.csproj",
-        "packagesPath": "C:\\Users\\AFREEEN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\AFREEEN\\source\\repos\\ProjectManagement.API\\ProjectManagement.API\\obj\\",
+        "projectPath": "C:\\Users\\abhinav km\\New folder\\SCASYS-Project-Management-System\\Backend\\ProjectManagement.API\\ProjectManagement.API.csproj",
+        "packagesPath": "C:\\Users\\abhinav km\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\abhinav km\\New folder\\SCASYS-Project-Management-System\\Backend\\ProjectManagement.API\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\AFREEEN\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\abhinav km\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -44,12 +37,10 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.300"
+        }
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "BCrypt.Net-Next": {
@@ -67,6 +58,10 @@
             "Microsoft.Data.SqlClient": {
               "target": "Package",
               "version": "[5.1.5, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[8.0.6, )"
             },
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
@@ -98,24 +93,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.28, 8.0.28]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -124,7 +101,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

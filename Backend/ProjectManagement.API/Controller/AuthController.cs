@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ProjectManagement.API.Data;
 using ProjectManagement.API.Models;
-using System.Data;
 
 namespace ProjectManagement.API.Controllers
 {
@@ -9,48 +9,34 @@ namespace ProjectManagement.API.Controllers
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
-        private readonly IConfiguration _configuration;
+        private readonly ProjectDbContext _context;
 
-        public AuthController(IConfiguration configuration)
+        public AuthController(ProjectDbContext context)
         {
-            _configuration = configuration;
+            _context = context;
         }
 
         [HttpPost("login")]
-        public IActionResult Login(LoginRequest request)
+        public async Task<IActionResult> Login(LoginRequest request)
         {
             try
             {
-                using SqlConnection con = new SqlConnection(
-                    _configuration.GetConnectionString("DefaultConnection"));
+                var user = await _context.Users
+                    .FirstOrDefaultAsync(u => (u.Email == request.Email || u.Username == request.Email) && u.Password == request.Password);
 
-                using SqlCommand cmd = new SqlCommand(
-                    "Login_ValidateUser", con);
-
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@UsernameOrEmail", request.Email);
-                cmd.Parameters.AddWithValue("@Password", request.Password);
-
-                con.Open();
-
-                SqlDataReader reader = cmd.ExecuteReader();
-
-                if (reader.Read())
+                if (user != null)
                 {
-                    string role = reader["Role"].ToString()!;
-
-                    if (role != "Admin")
+                    if (user.Role != "Admin")
                     {
                         return Unauthorized("Only HR can login.");
                     }
 
                     return Ok(new LoginResponse
                     {
-                        UserId = Convert.ToInt32(reader["UserId"]),
-                        Name = reader["FullName"].ToString()!,
-                        Email = reader["Email"].ToString()!,
-                        Role = role
+                        UserId = user.UserId,
+                        Name = user.FullName,
+                        Email = user.Email,
+                        Role = user.Role
                     });
                 }
 
